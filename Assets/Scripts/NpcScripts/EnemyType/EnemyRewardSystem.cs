@@ -26,7 +26,7 @@ public class EnemyRewardSystem : MonoBehaviour
     }
     public void RewardPlayer()
     {
-        _playerstats.ChangeCoins(_coinReward);
+        _playerstats.AddCoins(_coinReward);
         _playerLevel.gainXp(_xpReward);
     }
 }

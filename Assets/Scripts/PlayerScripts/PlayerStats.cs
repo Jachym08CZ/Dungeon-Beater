@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 
 
@@ -94,10 +95,27 @@ public class PlayerStats : MonoBehaviour
     {
         ManaIsRegenerating = state;
     }
-    public void ChangeCoins(int ammount)
+    private void ChangeCoins(int ammount)
     {
         Coins += ammount;
         OnCoinsChanged?.Invoke();
 
+    }
+    public bool SpendCoins(int ammount)
+    {
+        if (ammount > Coins)
+        {
+            return false;
+        }
+
+        ChangeCoins(-ammount);
+        return true;
+    }
+    public void AddCoins(int ammount)
+    {
+        if (ammount > 0)
+        {
+            ChangeCoins(ammount);
+        }
     }
 }

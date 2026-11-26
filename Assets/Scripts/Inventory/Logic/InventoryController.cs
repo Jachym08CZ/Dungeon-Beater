@@ -115,7 +115,39 @@ public class InventoryController : MonoBehaviour
     // Move Item 
     private void MoveItem(Item item, Inventory From, Inventory To)
     {
+        if (_openedContainer != null && _openedContainer.IsShop)
+        {
+            bool isBuying = (To == _inventory); // zkracenej if 
+            if (isBuying)
+            {
+                if (!_playerStats.SpendCoins(GetPrice(item)))
+                {
+                    Debug.Log("Jsi Chudej");
+                    return;
+                }
+
+            }
+            else
+            {
+                _playerStats.AddCoins(SellPrice(item));
+            }
+        }
         From.RemoveItem(item);
         To.AddItem(item);
+    }
+
+    // shopkeeper
+    public int GetPrice(Item item)
+    {
+        return item.price;
+    }
+
+    public int SellPrice(Item item)
+    {
+        if (_openedContainer == null)
+        {
+            return 0;
+        }
+        return Mathf.RoundToInt(_openedContainer.SellMultiplier * item.price);
     }
 }

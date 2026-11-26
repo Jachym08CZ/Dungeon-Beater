@@ -6,7 +6,7 @@ public class InventoryUi : MonoBehaviour
     [SerializeField] private GameObject _rowPrefab;
     [SerializeField] private Transform _listParent;
     [SerializeField] private InventoryController _inventoryController;
-
+    [SerializeField] private bool _showDropButton;
     private Inventory _currentInventory;
 
     [SerializeField] private bool IsContainterPanel;
@@ -50,9 +50,10 @@ public class InventoryUi : MonoBehaviour
         }
         foreach(Item item in _currentInventory.Items)
         {
+            int price = 0;
             GameObject row = Instantiate(_rowPrefab, _listParent);
 
-            row.GetComponent<InventorySlotUi>().Setup(item, this);
+            row.GetComponent<InventorySlotUi>().Setup(item, this, _showDropButton,price);
         }
     }
 
