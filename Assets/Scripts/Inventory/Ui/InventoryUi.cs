@@ -11,6 +11,7 @@ public class InventoryUi : MonoBehaviour
 
     [SerializeField] private bool IsContainterPanel;
 
+
     private void OnEnable()
     {
         if (!IsContainterPanel)
@@ -51,6 +52,14 @@ public class InventoryUi : MonoBehaviour
         foreach(Item item in _currentInventory.Items)
         {
             int price = 0;
+            if (IsContainterPanel)
+            {
+                price = _inventoryController.GetPrice(item);
+            }
+            else
+            {
+                price = _inventoryController.SellPrice(item);
+            }
             GameObject row = Instantiate(_rowPrefab, _listParent);
 
             row.GetComponent<InventorySlotUi>().Setup(item, this, _showDropButton,price);

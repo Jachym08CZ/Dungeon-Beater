@@ -17,6 +17,7 @@ public class InventoryController : MonoBehaviour
 
     public event Action<Container> OnContainerOpened;
     public event Action OnContainerClosed;
+    public event Action OnNotEnoughCash;
 
     //useItem
     public void UseItem(Item item)
@@ -122,7 +123,7 @@ public class InventoryController : MonoBehaviour
             {
                 if (!_playerStats.SpendCoins(GetPrice(item)))
                 {
-                    Debug.Log("Jsi Chudej");
+                    OnNotEnoughCash?.Invoke();
                     return;
                 }
 

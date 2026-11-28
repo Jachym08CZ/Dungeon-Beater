@@ -9,7 +9,7 @@ public class Container : MonoBehaviour, IInteractable
     public Inventory Inventory { get { return _inventory; } }
     public string Name { get { return _name; }}
 
-    [Header("Store")]
+    [Header("shop")]
     [SerializeField] private bool _isShop;
     [SerializeField] private float _sellMultiplier = 0.75f;
 
@@ -24,7 +24,7 @@ public class Container : MonoBehaviour, IInteractable
     {
         if (_isShop)
         {
-        return $"Press E to trade with {Name} shopkeeper";
+        return $"Press E to trade with {Name}";
         }
         else
         {

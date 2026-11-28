@@ -15,7 +15,7 @@ MonoBehaviour:
   WorldPrefab: {fileID: 0}
   Name: Burger
   Icon: {fileID: 0}
-  price: 0
+  price: 10
   kind: 1
   slot: 0
   DamageBonus: 0

@@ -16,6 +16,11 @@ public class InventoryScreen : MonoBehaviour
     [SerializeField] InventoryUi _inventoryUi;
     [SerializeField] TMP_Text _containerName;
 
+    [Header("Shop")]
+    [SerializeField] private GameObject _shopInventory;
+    [SerializeField] private InventoryUi _shopUi;
+    [SerializeField] TMP_Text _shopName;
+
     private void Awake()
     {
         _openInventory = InputSystem.actions.FindAction("OpenInventory");
@@ -32,7 +37,7 @@ public class InventoryScreen : MonoBehaviour
     {
         if (_openInventory.WasPressedThisFrame())
         {
-            if (_inventory.activeSelf || _containerInventory.activeSelf)
+            if (_inventory.activeSelf || _containerInventory.activeSelf || _shopInventory.activeSelf)
             {
                 CloseAll();
             }
@@ -52,18 +57,28 @@ public class InventoryScreen : MonoBehaviour
     {
         _inventory.SetActive(false);
         _containerInventory.SetActive(false);
+        _shopInventory.SetActive(false);
 
-        _inventoryUi.SetInventory(container.Inventory);
-        _containerName.text = container.Name;
+        if (container.IsShop)
+        {
+            _shopName.text = container.name;
+            _shopUi.SetInventory(container.Inventory);
+            _shopInventory.SetActive(true);
+        }
+        else
+        {
+            _inventoryUi.SetInventory(container.Inventory);
+            _containerName.text = container.Name;
+            _containerInventory.SetActive(true);
+        }
 
-        _containerInventory.SetActive(true);
         _playercontroller.enabled = false;
     }
 
     private void HandleContainerClosed()
     {
         _containerInventory.SetActive(false);
-        
+        _shopInventory.SetActive(false);
     }
     private void CloseAll()
     {
