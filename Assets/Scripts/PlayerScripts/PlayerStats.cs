@@ -118,4 +118,17 @@ public class PlayerStats : MonoBehaviour
             ChangeCoins(ammount);
         }
     }
+
+    public void SetMaxStamina(float NewMaxStamina)
+    {
+        maxStamina = NewMaxStamina;
+        stamina = maxStamina;
+        OnStaminaChanged?.Invoke();
+    }
+    public void SetMaxMana(float NewMaxMana)
+    {
+        maxMana = NewMaxMana;
+        Mana = maxMana;
+        OnManaChanged?.Invoke();
+    }
 }

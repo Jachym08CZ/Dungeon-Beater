@@ -7430,6 +7430,7 @@ GameObject:
   - component: {fileID: 2098941835}
   - component: {fileID: 2098941837}
   - component: {fileID: 2098941838}
+  - component: {fileID: 2098941839}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -7687,7 +7688,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthScript
   CurrenthHealth: 0
   MaxHealth: 100
-  playerLevel: {fileID: 0}
 --- !u!114 &2098941834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7777,6 +7777,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   _text: {fileID: 194417505}
   _camera: {fileID: 330585546}
+--- !u!114 &2098941839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2098941819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30e83b8e9f85004ca4993ffa13a4fa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerClassController
+  _startingClass: {fileID: 11400000, guid: cf38ab45cf1a4b84e9b2402f5f169dcb, type: 2}
+  _currentClass: {fileID: 0}
 --- !u!1 &2110903548
 GameObject:
   m_ObjectHideFlags: 0

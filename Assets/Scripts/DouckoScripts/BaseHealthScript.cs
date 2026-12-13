@@ -24,7 +24,7 @@ public class BaseHealthScript : MonoBehaviour, IDamageable
     }
     public virtual void OnDeath()
     {
-        DeathAction.Invoke();
+        DeathAction?.Invoke();
         Debug.Log("Death");
     }
 
@@ -37,6 +37,12 @@ public class BaseHealthScript : MonoBehaviour, IDamageable
             return;
         }    
         CurrenthHealth += dmg;
+        OnHealthChange?.Invoke();
+    }
+    public void SetMaxHealth(float newMaxHealth)
+    {
+        MaxHealth = newMaxHealth;
+        CurrenthHealth = MaxHealth;
         OnHealthChange?.Invoke();
     }
 }

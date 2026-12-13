@@ -23,7 +23,6 @@ public class InventoryScreen : MonoBehaviour
     [SerializeField] private InventoryUi _shopUi;
     [SerializeField] private TMP_Text _shopName;
     [SerializeField] private TMP_Text _shopPrompt;
-    //private Coroutine _shopPromptFade = null;
 
     private void Awake()
     {
@@ -35,6 +34,7 @@ public class InventoryScreen : MonoBehaviour
     {
         _inventoryController.OnContainerOpened += HandleContainerOpened;
         _inventoryController.OnContainerClosed += HandleContainerClosed;
+        _inventoryController.OnNotEnoughCash += ShowNegativePrompt;
         CloseAll();
     }
     private void Update()
@@ -65,10 +65,10 @@ public class InventoryScreen : MonoBehaviour
 
         if (container.IsShop)
         {
-            _shopName.text = container.name;
+            _shopName.text = container.Name;
             _shopUi.SetInventory(container.Inventory);
-            _inventoryController.OnNotEnoughCash += ShowNegativePrompt;
             _shopInventory.SetActive(true);
+            _shopPrompt.alpha = 0f;
         }
         else
         {
@@ -94,27 +94,15 @@ public class InventoryScreen : MonoBehaviour
     }
     private void ShowNegativePrompt()
     {
-        Debug.Log("WORKS");
         _shopPrompt.text = "Not Enough Money!";
-        _shopPrompt.color = new Color(255, 0, 0, 255);
+        _shopPrompt.color = Color.red;
         _shopPrompt.GetComponent<CanvasRenderer>().SetAlpha(1f);
-        //if (_shopPromptFade == null) _shopPromptFade = StartCoroutine(FadeShopPrompt());
         _shopPrompt.CrossFadeAlpha(0, 2f, false);
     }
     private void OnDestroy()
     {
         _inventoryController.OnContainerOpened -= HandleContainerOpened;
         _inventoryController.OnContainerClosed -= HandleContainerClosed;
+        _inventoryController.OnNotEnoughCash -= ShowNegativePrompt;
     }
-
-    /* IEnumerator FadeShopPrompt()
-   {
-       Debug.Log("corutn");
-       while (_shopPrompt.color.a > 0.0f)
-       {
-           _shopPrompt.color = new Color(_shopPrompt.color.r, _shopPrompt.color.g, _shopPrompt.color.b, _shopPrompt.color.a - (Time.deltaTime / 2));
-           yield return null;
-       }
-       yield break;
-   }*/
 }

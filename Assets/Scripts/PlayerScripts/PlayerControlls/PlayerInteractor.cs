@@ -36,7 +36,6 @@ public class PlayerInteractor : MonoBehaviour
         Ray ray = new Ray(_camera.position, _camera.forward);
         if(Physics.Raycast(ray, out hit, range))
         {
-            Debug.Log("Hitnul jsem nìco");
             return hit.collider.GetComponent<IInteractable>();
         }
         return null;
